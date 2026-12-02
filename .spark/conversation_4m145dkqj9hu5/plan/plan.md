@@ -1,0 +1,1 @@
+[{"description": "生成 Hero 背景 + 3 张项目案例占位图", "type": "generate-images", "label": "生成图片素材"}, {"description": "构建 Navbar、FloatingContact 全局组件 + 6 个 Section 组件", "type": "frontend", "label": "全局组件与 Section 开发"}, {"description": "编写 HomePage 主页面 + 配置 app.tsx 路由", "type": "frontend", "label": "页面装配与路由配置"}, {"description": "运行构建检查并提交代码", "type": "commit", "label": "构建验证与代码提交"}]

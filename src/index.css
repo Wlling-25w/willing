@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "@lark-apaas/client-toolkit-lite/styles.css";
+@import "tw-animate-css";
+@import "./tailwind-theme.css";
+@import "./typography.css";
+
+/* 锚点平滑滚动（尊重系统减弱动效设置） */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* 媒体保护：禁止图片拖拽与选中 */
+img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  pointer-events: none;
+}
+
+/* 允许图片在交互容器内恢复 pointer-events（例如 Lightbox 导航按钮、点击卡片等场景父容器接管点击） */
+[data-protected-container="true"] img,
+.group img,
+.relative img,
+button img,
+a img {
+  pointer-events: none;
+}
+
+@keyframes lanyardSwing {
+  0% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.2deg); }
+  100% { transform: rotate(-2.2deg); }
+}
+
+.lanyard-fallback-swing {
+  transform-origin: 50% -40px;
+  animation: lanyardSwing 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lanyard-fallback-swing { animation: none; }
+}
+
+/* ── 移动端适配基础 ── */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* 标题折行更均衡，避免手机端出现孤字 */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* 触屏设备去掉点击高亮，交互反馈由组件自身负责 */
+@media (pointer: coarse) {
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
